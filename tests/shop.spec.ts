@@ -14,5 +14,5 @@ test('add two phones', async ({ page }) => {
   await shop.goTo();
   await shop.addToCart('Blackberry');
   await shop.addToCart('Nokia Edge');
-  await expect(shop.checkout).toContainText('Checkout ( 3 )');
+  await expect(shop.checkout).toContainText('Checkout ( 2 )');
 });
