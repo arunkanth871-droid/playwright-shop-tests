@@ -1,18 +1,19 @@
 import { test, expect } from '@playwright/test';
 import { ShopPage } from '../pageobjects/ShopPage';
 
-test('add one phone', async ({ page }) => {
-  const shop = new ShopPage(page);
+const cartScenarios = [
+  { name: 'add one phone', phones: ['Blackberry'], expectedCount: 1 },
+  { name: 'add two phones', phones: ['Blackberry', 'Nokia Edge'], expectedCount: 2 },
+];
 
-  await shop.goTo();
-  await shop.addToCart('Blackberry');
-  await expect(shop.checkout).toContainText('Checkout ( 1 )');
-});
-test('add two phones', async ({ page }) => {
-  const shop = new ShopPage(page);
+for (const { name, phones, expectedCount } of cartScenarios) {
+  test(name, async ({ page }) => {
+    const shop = new ShopPage(page);
 
-  await shop.goTo();
-  await shop.addToCart('Blackberry');
-  await shop.addToCart('Nokia Edge');
-  await expect(shop.checkout).toContainText('Checkout ( 2 )');
-});
+    await shop.goTo();
+    for (const phone of phones) {
+      await shop.addToCart(phone);
+    }
+    await expect(shop.checkout).toContainText(`Checkout ( ${expectedCount} )`);
+  });
+}
